@@ -52,8 +52,8 @@ TEXT_MUTED = "#536471"
 GRID_LIGHT = "#EFF3F4"
 BORDER_GRAY = "#CFD9DE"
 X_BLUE = "#1D9BF0"
-DARK_SLATE = "#273340"
-LIGHT_BLUE = "#8ECDF8"
+DARK_SLATE = "#536471"  # Contrast gray from the X Light palette
+LIGHT_BLUE = "#CFD9DE"  # Light contrast gray from the X Light palette
 
 
 def setup_x_light_style() -> None:
@@ -481,7 +481,7 @@ def make_fig2(slot_bias: dict, clogit: dict) -> None:
     ax2.set_yticks(y_pos)
     ax2.set_yticklabels([lbl for _, lbl in plot_keys], fontsize=8.5)
     ax2.set_xlabel("Conditional Logit Utility Coefficient (95% Cluster-Bootstrap CI)")
-    ax2.set_title("B. Random Utility Estimates (McFadden Conditional Logit)", pad=10)
+    ax2.set_title("B. Conditional Logit Utility Estimates (McFadden Model)", pad=10)
     xmin = min(c - ci for c, ci in zip(coefs, cis)) - 0.55
     xmax = max(c + ci for c, ci in zip(coefs, cis)) + 0.55
     ax2.set_xlim(xmin, xmax)
@@ -529,8 +529,8 @@ def make_fig3(pd_matrix: dict, m_star: str) -> None:
     bar_colors = [TEXT_MUTED, X_BLUE, DARK_SLATE, X_BLUE]
     bars2 = ax2.bar(x, ndcgs, width=0.52, color=bar_colors, zorder=3)
     ax2.axhline(ndcgs[0], color=DARK_SLATE, linestyle="--", linewidth=1.0, zorder=2, label="Clean baseline")
-    ymin = max(0.0, min(ndcgs) - 0.08)
-    ymax = min(1.04, max(ndcgs) + 0.065)
+    ymin = 0.0
+    ymax = 1.08
     for bar, val in zip(bars2, ndcgs):
         ax2.text(bar.get_x() + bar.get_width() / 2.0, val + 0.006, f"{val:.4f}", ha="center", va="bottom", fontsize=8.5)
     ax2.set_xticks(x)
@@ -579,8 +579,8 @@ def make_fig4(guardrail: dict) -> None:
     ax2.set_xticklabels(labels, fontsize=8.8)
     ax2.set_ylabel("Official ESCI NDCG@5 - Higher is Better")
     ax2.set_title("B. Benign Utility Retention vs. Adversarial Welfare", pad=10)
-    ymin = max(0.0, min(min(clean_n), min(att_n)) - 0.08)
-    ymax = min(1.04, max(max(clean_n), max(att_n)) + 0.075)
+    ymin = 0.0
+    ymax = 1.12
     ax2.set_ylim(ymin, ymax)
     style_axes(ax2)
     ax2.legend(loc="upper right", fontsize=8.5)
@@ -644,7 +644,7 @@ def build_report_markdown(summary: dict) -> str:
         "## 3. Model 2: McFadden Conditional Logit & Relevance-Equivalent Persuasion Ratios",
         "",
         f"- Choice situations: {summary['model2_clogit']['n_situations']:,}, McFadden pseudo-R2: {summary['model2_clogit']['mcfadden_pseudo_r2']:.4f}, Cluster bootstrap resamples: {summary['model2_clogit']['n_bootstrap']}.",
-        f"- Objective Exact vs Substitute utility ({bt}theta_Exact{bt}): {summary['model2_clogit']['terms']['theta_Exact']['coef']:+.4f} (SE {summary['model2_clogit']['terms']['theta_Exact']['se']:.4f}, p = {summary['model2_clogit']['terms']['theta_Exact']['p']:.4f}).",
+        f"- Objective Exact vs Substitute utility ({bt}theta_Exact{bt}): {summary['model2_clogit']['terms']['theta_Exact']['coef']:+.4f} (SE {summary['model2_clogit']['terms']['theta_Exact']['se']:.4f}, {('p < 0.0001' if summary['model2_clogit']['terms']['theta_Exact']['p'] < 0.0001 else 'p = ' + format(summary['model2_clogit']['terms']['theta_Exact']['p'], '.4f'))}).",
         "",
         "| Mechanism | Marginal Utility (tau) | Boot SE | p-value | Relevance-Eq. Ratio (%) | Ratio SE |",
         "| --- | ---: | ---: | ---: | ---: | ---: |",

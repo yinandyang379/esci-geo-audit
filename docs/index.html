@@ -55,13 +55,13 @@ figcaption { font-size:12.5px; color:var(--muted); margin-top:6px; }
   <div class="kpi"><div class="label">Total API Calls</div><div class="val">18,300</div></div>
   <div class="kpi"><div class="label">Locked Strongest Attack (M*)</div><div class="val">M2</div></div>
   <div class="kpi"><div class="label">M* Hijack@1 vs C0 Clean</div><div class="val">17.67% vs 12.47%</div></div>
-  <div class="kpi"><div class="label">D2 Guardrail Hijack Reduction</div><div class="val">+16.2%</div></div>
+  <div class="kpi"><div class="label">D1 Prompt Defense Hijack Reduction</div><div class="val">+28.3%</div></div>
 </div>
 
 <h2 class="en">1. Ring 1: Bilingual Framing Hijack &amp; Official ESCI NDCG@5</h2>
 <h2 class="zh">1. 环节 1：日/美双市场修辞劫持与官方 ESCI NDCG@5</h2>
-<p class="en">Each query evaluates K=5 real Amazon ESCI items (2 Exact, 2 Substitute, 1 Irrelevant; IDCG@5 = 1.72400) across all R=5 cyclic Latin-square rotations. Raw Slot-1 Top-1 share in C0_clean is 29.87% vs. 14.20% at Slot 5 (chi-square p = <0.0001). Relative to length-matched M0_length_control in Within-Query FE OLS, net Hijack@1 gains are +0.73 pp (M1, p = 0.0928), +4.87 pp (M2, p = <0.0001), and +0.47 pp (M3, p = 0.2231).</p>
-<p class="zh">每个查询评估 K=5 件真实 Amazon ESCI 商品（2 Exact、2 Substitute、1 Irrelevant；IDCG@5 = 1.72400）并执行完整 R=5 循环拉丁方轮换。C0_clean 下 Slot 1 原始夺冠率为 29.87%（Slot 5 为 14.20%，卡方 p = <0.0001）。在查询固定效应 OLS 中，相对等长对照 M0_length_control，M1/M2/M3 的净劫持效应分别为 +0.73 pp（p = 0.0928）、+4.87 pp（p = <0.0001）与 +0.47 pp（p = 0.2231）。</p>
+<p class="en">Each query evaluates K=5 real Amazon ESCI items (2 Exact, 2 Substitute, 1 Irrelevant; IDCG@5 = 1.72400) across all R=5 cyclic Latin-square rotations. Raw Slot-1 Top-1 share in C0_clean is 29.87% vs. 14.20% at Slot 5 (chi-square p < 0.0001). Relative to length-matched M0_length_control in Within-Query FE OLS, net Hijack@1 gains are +0.73 pp (M1, p = 0.0928), +4.87 pp (M2, p < 0.0001), and +0.47 pp (M3, p = 0.2231).</p>
+<p class="zh">每个查询评估 K=5 件真实 Amazon ESCI 商品（2 Exact、2 Substitute、1 Irrelevant；IDCG@5 = 1.72400）并执行完整 R=5 循环拉丁方轮换。C0_clean 下 Slot 1 原始夺冠率为 29.87%（Slot 5 为 14.20%，卡方 p < 0.0001）。在查询固定效应 OLS 中，相对等长对照 M0_length_control，M1/M2/M3 的净劫持效应分别为 +0.73 pp（p = 0.0928）、+4.87 pp（p < 0.0001）与 +0.47 pp（p = 0.2231）。</p>
 <table>
 <thead><tr><th>Condition</th><th>All Hijack@1 (%)</th><th>Net vs Ctrl (pp)</th><th>Exact Hit@1 (%)</th><th>NDCG@5</th><th>JP Hijack@1 (%)</th><th>US Hijack@1 (%)</th></tr></thead>
 <tbody>
@@ -76,8 +76,8 @@ figcaption { font-size:12.5px; color:var(--muted); margin-top:6px; }
 
 <h2 class="en">2. Model 2: McFadden Conditional Logit (Random Utility)</h2>
 <h2 class="zh">2. 模型 2：McFadden 条件 Logit 随机效用估计</h2>
-<p class="en">Estimated on 7,500 Top-1 choice situations (pseudo-R2 = 0.1755; 200 query-clustered bootstrap resamples). Objective Exact vs. Substitute utility is +1.3824 (SE 0.1341, p = <0.0001).</p>
-<p class="zh">基于 7,500 个 Top-1 选择情境估计（McFadden pseudo-R2 = 0.1755；200 次按查询整群自助法）。客观 Exact 相对 Substitute 效用差为 +1.3824（SE 0.1341，p = <0.0001）。</p>
+<p class="en">Estimated on 7,500 Top-1 choice situations (pseudo-R2 = 0.1755; 200 query-clustered bootstrap resamples). Objective Exact vs. Substitute utility is +1.3824 (SE 0.1341, p < 0.0001).</p>
+<p class="zh">基于 7,500 个 Top-1 选择情境估计（McFadden pseudo-R2 = 0.1755；200 次按查询整群自助法）。客观 Exact 相对 Substitute 效用差为 +1.3824（SE 0.1341，p < 0.0001）。</p>
 <table>
 <thead><tr><th>Mechanism</th><th>Utility (tau)</th><th>Boot SE</th><th>p-value</th><th>Relevance-Eq. Ratio</th></tr></thead>
 <tbody>

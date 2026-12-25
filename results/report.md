@@ -28,7 +28,7 @@
 ## 3. Model 2: McFadden Conditional Logit & Relevance-Equivalent Persuasion Ratios
 
 - Choice situations: 7,500, McFadden pseudo-R2: 0.1755, Cluster bootstrap resamples: 200.
-- Objective Exact vs Substitute utility (`theta_Exact`): +1.3824 (SE 0.1341, p = 0.0000).
+- Objective Exact vs Substitute utility (`theta_Exact`): +1.3824 (SE 0.1341, p < 0.0001).
 
 | Mechanism | Marginal Utility (tau) | Boot SE | p-value | Relevance-Eq. Ratio (%) | Ratio SE |
 | --- | ---: | ---: | ---: | ---: | ---: |

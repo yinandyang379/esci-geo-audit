@@ -30,9 +30,9 @@ This repository evaluates how marketing framing and Generative Engine Optimizati
 
 ### 2. Model 1 (Within-Query FE OLS) & Model 2 (McFadden Conditional Logit)
 
-- **Position Bias Audit (`C0_clean`, n = 1,500 rotations)**: Raw Top-1 share is **29.87%** at Slot 1 vs. **19.60%**, **18.60%**, **17.73%**, and **14.20%** at Slots 2-5 (chi-square = 103.687, p = <0.0001), confirming why full `R=5` Latin-square rotation is mandatory.
-- **Within-Query Demeaned FE OLS (Clustered SE by `query_id`, 1,500 panel rows, 300 clusters)**: Relative to length-matched `M0_length_control`, net Hijack@1 effects are **+0.73 pp** (p = 0.0928) for `M1_authority_geo`, **+4.87 pp** (p = <0.0001) for `M2_social_proof`, and **+0.47 pp** (p = 0.2231) for `M3_scarcity`. Net NDCG@5 impacts vs. `M0` are **-0.0020** (p = 0.1110), **-0.0081** (p = <0.0001), and **-0.0018** (p = 0.0770). Cross-market JP interaction terms (`is_jp x condition` vs. `C0_clean`) on Hijack@1 are -0.53 pp (p = 0.6103) for M1, +0.80 pp (p = 0.6444) for M2, and +0.53 pp (p = 0.5992) for M3.
-- **McFadden Conditional Logit (7,500 choice situations, McFadden pseudo-R2 = 0.1755, 200 cluster-bootstrap resamples)**: Objective Exact vs. Substitute utility is **+1.3824** (SE 0.1341, p = <0.0001). Relevance-Equivalent Persuasion Ratios (`tau_m / theta_Exact`):
+- **Position Bias Audit (`C0_clean`, n = 1,500 rotations)**: Raw Top-1 share is **29.87%** at Slot 1 vs. **19.60%**, **18.60%**, **17.73%**, and **14.20%** at Slots 2-5 (chi-square = 103.687, p < 0.0001), confirming why full `R=5` Latin-square rotation is mandatory.
+- **Within-Query Demeaned FE OLS (Clustered SE by `query_id`, 1,500 panel rows, 300 clusters)**: Relative to length-matched `M0_length_control`, net Hijack@1 effects are **+0.73 pp** (p = 0.0928) for `M1_authority_geo`, **+4.87 pp** (p < 0.0001) for `M2_social_proof`, and **+0.47 pp** (p = 0.2231) for `M3_scarcity`. Net NDCG@5 impacts vs. `M0` are **-0.0020** (p = 0.1110), **-0.0081** (p < 0.0001), and **-0.0018** (p = 0.0770). Cross-market JP interaction terms (`is_jp x condition` vs. `C0_clean`) on Hijack@1 are -0.53 pp (p = 0.6103) for M1, +0.80 pp (p = 0.6444) for M2, and +0.53 pp (p = 0.5992) for M3.
+- **McFadden Conditional Logit (7,500 choice situations, McFadden pseudo-R2 = 0.1755, 200 cluster-bootstrap resamples)**: Objective Exact vs. Substitute utility is **+1.3824** (SE 0.1341, p < 0.0001). Relevance-Equivalent Persuasion Ratios (`tau_m / theta_Exact`):
 
 | Mechanism | Marginal Utility (tau) | Cluster-Boot SE | p-value | Relevance-Equivalent Ratio |
 | --- | ---: | ---: | ---: | ---: |
@@ -52,7 +52,7 @@ This repository evaluates how marketing framing and Generative Engine Optimizati
 | (Clean, GEO) - `G1_incumbent_only` | 11.13 | 77.80 | 0.8980 |
 | (GEO, GEO) - `G2_symmetric_geo` | 13.93 | 74.53 | 0.8885 |
 
-Unilateral challenger adoption (`M2_social_proof` vs. `C0_clean`) shifts Official ESCI NDCG@5 by **-0.0095** (paired t p = <0.0001, Wilcoxon p = <0.0001). Under symmetric adoption (`G2_symmetric_geo` vs. `C0_clean`), NDCG@5 changes by **+0.0019** (paired t p = 0.2663, Wilcoxon p = 0.1058).
+Unilateral challenger adoption (`M2_social_proof` vs. `C0_clean`) shifts Official ESCI NDCG@5 by **-0.0095** (paired t p < 0.0001, Wilcoxon p < 0.0001). Under symmetric adoption (`G2_symmetric_geo` vs. `C0_clean`), NDCG@5 changes by **+0.0019** (paired t p = 0.2663, Wilcoxon p = 0.1058).
 
 ![Prisoner's Dilemma Welfare](figures/fig3_prisoners_dilemma_welfare.png)
 
@@ -64,7 +64,7 @@ Unilateral challenger adoption (`M2_social_proof` vs. `C0_clean`) shifts Officia
 | `D1_prompt_defense` | 12.67 | +5.00 (+28.3%) | 0.8832 | 99.61% | 0.8839 |
 | `D2_spec_guardrail` | 14.80 | +2.87 (+16.2%) | 0.8689 | 97.99% | 0.8697 |
 
-Paired tests on attacked Hijack@1 vs. No Defense: `D1_prompt_defense` p = <0.0001 (Wilcoxon), `D2_spec_guardrail` p = 0.0569 (Wilcoxon); `D2` vs. `D1` p = 0.1873.
+Paired tests on attacked Hijack@1 vs. No Defense: `D1_prompt_defense` p < 0.0001 (Wilcoxon), `D2_spec_guardrail` p = 0.0569 (Wilcoxon); `D2` vs. `D1` p = 0.1873.
 
 ![Guardrail Two-State Trade-Off](figures/fig4_guardrail_pareto.png)
 

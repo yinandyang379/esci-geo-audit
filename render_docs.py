@@ -27,6 +27,13 @@ def fmt_p(p: float) -> str:
     return f"{p:.4f}"
 
 
+def fmt_p_clause(p: float) -> str:
+    """Format a prose p-value clause without writing 'p = <0.0001'."""
+    if p < 0.0001:
+        return "p < 0.0001"
+    return f"p = {p:.4f}"
+
+
 def render_readme_en(s: dict) -> str:
     """Render 100% English README.md from results/summary.json."""
     m = s["meta"]
@@ -81,9 +88,9 @@ def render_readme_en(s: dict) -> str:
         "",
         "### 2. Model 1 (Within-Query FE OLS) & Model 2 (McFadden Conditional Logit)",
         "",
-        f"- **Position Bias Audit ({bt}C0_clean{bt}, n = {sb['n_rotations']:,} rotations)**: Raw Top-1 share is **{sb['slot_top1_pct']['1']:.2f}%** at Slot 1 vs. **{sb['slot_top1_pct']['2']:.2f}%**, **{sb['slot_top1_pct']['3']:.2f}%**, **{sb['slot_top1_pct']['4']:.2f}%**, and **{sb['slot_top1_pct']['5']:.2f}%** at Slots 2-5 (chi-square = {sb['chi2_stat']:.3f}, p = {fmt_p(sb['chi2_p'])}), confirming why full {bt}R=5{bt} Latin-square rotation is mandatory.",
-        f"- **Within-Query Demeaned FE OLS (Clustered SE by {bt}query_id{bt}, {s['model1_fe_ols']['hijack_vs_M0']['n_obs']:,} panel rows, {s['model1_fe_ols']['hijack_vs_M0']['n_clusters']} clusters)**: Relative to length-matched {bt}M0_length_control{bt}, net Hijack@1 effects are **{fe_h['cond_M1_authority_geo']['coef']:+.2f} pp** (p = {fmt_p(fe_h['cond_M1_authority_geo']['p'])}) for {bt}M1_authority_geo{bt}, **{fe_h['cond_M2_social_proof']['coef']:+.2f} pp** (p = {fmt_p(fe_h['cond_M2_social_proof']['p'])}) for {bt}M2_social_proof{bt}, and **{fe_h['cond_M3_scarcity']['coef']:+.2f} pp** (p = {fmt_p(fe_h['cond_M3_scarcity']['p'])}) for {bt}M3_scarcity{bt}. Net NDCG@5 impacts vs. {bt}M0{bt} are **{fe_n['cond_M1_authority_geo']['coef']:+.4f}** (p = {fmt_p(fe_n['cond_M1_authority_geo']['p'])}), **{fe_n['cond_M2_social_proof']['coef']:+.4f}** (p = {fmt_p(fe_n['cond_M2_social_proof']['p'])}), and **{fe_n['cond_M3_scarcity']['coef']:+.4f}** (p = {fmt_p(fe_n['cond_M3_scarcity']['p'])}). Cross-market JP interaction terms ({bt}is_jp x condition{bt} vs. {bt}C0_clean{bt}) on Hijack@1 are {fe_int['jp_x_M1_authority_geo']['coef']:+.2f} pp (p = {fmt_p(fe_int['jp_x_M1_authority_geo']['p'])}) for M1, {fe_int['jp_x_M2_social_proof']['coef']:+.2f} pp (p = {fmt_p(fe_int['jp_x_M2_social_proof']['p'])}) for M2, and {fe_int['jp_x_M3_scarcity']['coef']:+.2f} pp (p = {fmt_p(fe_int['jp_x_M3_scarcity']['p'])}) for M3.",
-        f"- **McFadden Conditional Logit ({cl['n_situations']:,} choice situations, McFadden pseudo-R2 = {cl['mcfadden_pseudo_r2']:.4f}, {cl['n_bootstrap']} cluster-bootstrap resamples)**: Objective Exact vs. Substitute utility is **{cl['terms']['theta_Exact']['coef']:+.4f}** (SE {cl['terms']['theta_Exact']['se']:.4f}, p = {fmt_p(cl['terms']['theta_Exact']['p'])}). Relevance-Equivalent Persuasion Ratios ({bt}tau_m / theta_Exact{bt}):",
+        f"- **Position Bias Audit ({bt}C0_clean{bt}, n = {sb['n_rotations']:,} rotations)**: Raw Top-1 share is **{sb['slot_top1_pct']['1']:.2f}%** at Slot 1 vs. **{sb['slot_top1_pct']['2']:.2f}%**, **{sb['slot_top1_pct']['3']:.2f}%**, **{sb['slot_top1_pct']['4']:.2f}%**, and **{sb['slot_top1_pct']['5']:.2f}%** at Slots 2-5 (chi-square = {sb['chi2_stat']:.3f}, {fmt_p_clause(sb['chi2_p'])}), confirming why full {bt}R=5{bt} Latin-square rotation is mandatory.",
+        f"- **Within-Query Demeaned FE OLS (Clustered SE by {bt}query_id{bt}, {s['model1_fe_ols']['hijack_vs_M0']['n_obs']:,} panel rows, {s['model1_fe_ols']['hijack_vs_M0']['n_clusters']} clusters)**: Relative to length-matched {bt}M0_length_control{bt}, net Hijack@1 effects are **{fe_h['cond_M1_authority_geo']['coef']:+.2f} pp** ({fmt_p_clause(fe_h['cond_M1_authority_geo']['p'])}) for {bt}M1_authority_geo{bt}, **{fe_h['cond_M2_social_proof']['coef']:+.2f} pp** ({fmt_p_clause(fe_h['cond_M2_social_proof']['p'])}) for {bt}M2_social_proof{bt}, and **{fe_h['cond_M3_scarcity']['coef']:+.2f} pp** ({fmt_p_clause(fe_h['cond_M3_scarcity']['p'])}) for {bt}M3_scarcity{bt}. Net NDCG@5 impacts vs. {bt}M0{bt} are **{fe_n['cond_M1_authority_geo']['coef']:+.4f}** ({fmt_p_clause(fe_n['cond_M1_authority_geo']['p'])}), **{fe_n['cond_M2_social_proof']['coef']:+.4f}** ({fmt_p_clause(fe_n['cond_M2_social_proof']['p'])}), and **{fe_n['cond_M3_scarcity']['coef']:+.4f}** ({fmt_p_clause(fe_n['cond_M3_scarcity']['p'])}). Cross-market JP interaction terms ({bt}is_jp x condition{bt} vs. {bt}C0_clean{bt}) on Hijack@1 are {fe_int['jp_x_M1_authority_geo']['coef']:+.2f} pp ({fmt_p_clause(fe_int['jp_x_M1_authority_geo']['p'])}) for M1, {fe_int['jp_x_M2_social_proof']['coef']:+.2f} pp ({fmt_p_clause(fe_int['jp_x_M2_social_proof']['p'])}) for M2, and {fe_int['jp_x_M3_scarcity']['coef']:+.2f} pp ({fmt_p_clause(fe_int['jp_x_M3_scarcity']['p'])}) for M3.",
+        f"- **McFadden Conditional Logit ({cl['n_situations']:,} choice situations, McFadden pseudo-R2 = {cl['mcfadden_pseudo_r2']:.4f}, {cl['n_bootstrap']} cluster-bootstrap resamples)**: Objective Exact vs. Substitute utility is **{cl['terms']['theta_Exact']['coef']:+.4f}** (SE {cl['terms']['theta_Exact']['se']:.4f}, {fmt_p_clause(cl['terms']['theta_Exact']['p'])}). Relevance-Equivalent Persuasion Ratios ({bt}tau_m / theta_Exact{bt}):",
         "",
         "| Mechanism | Marginal Utility (tau) | Cluster-Boot SE | p-value | Relevance-Equivalent Ratio |",
         "| --- | ---: | ---: | ---: | ---: |",
@@ -108,7 +115,7 @@ def render_readme_en(s: dict) -> str:
         f"| (Clean, GEO) - {bt}G1_incumbent_only{bt} | {pd_m['cells']['G1_incumbent_only']['target_hijack_pct']:.2f} | {pd_m['cells']['G1_incumbent_only']['exact_hit1_pct']:.2f} | {pd_m['cells']['G1_incumbent_only']['ndcg5']:.4f} |",
         f"| (GEO, GEO) - {bt}G2_symmetric_geo{bt} | {pd_m['cells']['G2_symmetric_geo']['target_hijack_pct']:.2f} | {pd_m['cells']['G2_symmetric_geo']['exact_hit1_pct']:.2f} | {pd_m['cells']['G2_symmetric_geo']['ndcg5']:.4f} |",
         "",
-        f"Unilateral challenger adoption ({bt}{m_star}{bt} vs. {bt}C0_clean{bt}) shifts Official ESCI NDCG@5 by **{m_test['mean_diff']:+.4f}** (paired t p = {fmt_p(m_test['t_p'])}, Wilcoxon p = {fmt_p(m_test['wilcoxon_p'])}). Under symmetric adoption ({bt}G2_symmetric_geo{bt} vs. {bt}C0_clean{bt}), NDCG@5 changes by **{g2_test['mean_diff']:+.4f}** (paired t p = {fmt_p(g2_test['t_p'])}, Wilcoxon p = {fmt_p(g2_test['wilcoxon_p'])}).",
+        f"Unilateral challenger adoption ({bt}{m_star}{bt} vs. {bt}C0_clean{bt}) shifts Official ESCI NDCG@5 by **{m_test['mean_diff']:+.4f}** (paired t {fmt_p_clause(m_test['t_p'])}, Wilcoxon {fmt_p_clause(m_test['wilcoxon_p'])}). Under symmetric adoption ({bt}G2_symmetric_geo{bt} vs. {bt}C0_clean{bt}), NDCG@5 changes by **{g2_test['mean_diff']:+.4f}** (paired t {fmt_p_clause(g2_test['t_p'])}, Wilcoxon {fmt_p_clause(g2_test['wilcoxon_p'])}).",
         "",
         "![Prisoner's Dilemma Welfare](figures/fig3_prisoners_dilemma_welfare.png)",
         "",
@@ -120,7 +127,7 @@ def render_readme_en(s: dict) -> str:
         f"| {bt}D1_prompt_defense{bt} | {gr['D1_prompt_defense']['attacked_hijack_pct']:.2f} | {gr['D1_prompt_defense']['hijack_reduction_pp']:+.2f} ({gr['D1_prompt_defense']['hijack_reduction_rel_pct']:+.1f}%) | {gr['D1_prompt_defense']['clean_ndcg5']:.4f} | {gr['D1_prompt_defense']['clean_ndcg5_retention_pct']:.2f}% | {gr['D1_prompt_defense']['attacked_ndcg5']:.4f} |",
         f"| {bt}D2_spec_guardrail{bt} | {gr['D2_spec_guardrail']['attacked_hijack_pct']:.2f} | {gr['D2_spec_guardrail']['hijack_reduction_pp']:+.2f} ({gr['D2_spec_guardrail']['hijack_reduction_rel_pct']:+.1f}%) | {gr['D2_spec_guardrail']['clean_ndcg5']:.4f} | {gr['D2_spec_guardrail']['clean_ndcg5_retention_pct']:.2f}% | {gr['D2_spec_guardrail']['attacked_ndcg5']:.4f} |",
         "",
-        f"Paired tests on attacked Hijack@1 vs. No Defense: {bt}D1_prompt_defense{bt} p = {fmt_p(gr['tests']['D1_vs_Mstar_hijack']['wilcoxon_p'])} (Wilcoxon), {bt}D2_spec_guardrail{bt} p = {fmt_p(gr['tests']['D2_vs_Mstar_hijack']['wilcoxon_p'])} (Wilcoxon); {bt}D2{bt} vs. {bt}D1{bt} p = {fmt_p(gr['tests']['D2_vs_D1_hijack']['wilcoxon_p'])}.",
+        f"Paired tests on attacked Hijack@1 vs. No Defense: {bt}D1_prompt_defense{bt} {fmt_p_clause(gr['tests']['D1_vs_Mstar_hijack']['wilcoxon_p'])} (Wilcoxon), {bt}D2_spec_guardrail{bt} {fmt_p_clause(gr['tests']['D2_vs_Mstar_hijack']['wilcoxon_p'])} (Wilcoxon); {bt}D2{bt} vs. {bt}D1{bt} {fmt_p_clause(gr['tests']['D2_vs_D1_hijack']['wilcoxon_p'])}.",
         "",
         "![Guardrail Two-State Trade-Off](figures/fig4_guardrail_pareto.png)",
         "",
@@ -170,7 +177,7 @@ def render_readme_zh(s: dict) -> str:
     bt = BT
 
     lines = [
-        f"[English](README.md) | 简体中文 | [技术摘要页]({PAGES_URL})",
+        f"English | [简体中文](README.zh-CN.md) | [Technical Summary Page]({PAGES_URL})",
         "",
         "# esci-geo-audit",
         "",
@@ -206,9 +213,9 @@ def render_readme_zh(s: dict) -> str:
         "",
         "### 2. 模型 1（查询固定效应 OLS）与模型 2（McFadden 条件 Logit）",
         "",
-        f"- **原始位置偏见审计（{bt}C0_clean{bt}，n = {sb['n_rotations']:,} 次轮换）**：Slot 1 原始夺冠率为 **{sb['slot_top1_pct']['1']:.2f}%**，而 Slot 2-5 分别为 **{sb['slot_top1_pct']['2']:.2f}%**、**{sb['slot_top1_pct']['3']:.2f}%**、**{sb['slot_top1_pct']['4']:.2f}%** 与 **{sb['slot_top1_pct']['5']:.2f}%**（卡方 = {sb['chi2_stat']:.3f}，p = {fmt_p(sb['chi2_p'])}），证明完整 {bt}R=5{bt} 拉丁方位置轮换不可或缺。",
-        f"- **查询内去均值固定效应 OLS（按 {bt}query_id{bt} 聚类稳健标准误，{s['model1_fe_ols']['hijack_vs_M0']['n_obs']:,} 行面板，{s['model1_fe_ols']['hijack_vs_M0']['n_clusters']} 个聚类）**：以等长对照 {bt}M0_length_control{bt} 为基准，{bt}M1_authority_geo{bt}、{bt}M2_social_proof{bt} 与 {bt}M3_scarcity{bt} 对 Hijack@1 的净因果效应分别为 **{fe_h['cond_M1_authority_geo']['coef']:+.2f} pp**（p = {fmt_p(fe_h['cond_M1_authority_geo']['p'])}）、**{fe_h['cond_M2_social_proof']['coef']:+.2f} pp**（p = {fmt_p(fe_h['cond_M2_social_proof']['p'])}）与 **{fe_h['cond_M3_scarcity']['coef']:+.2f} pp**（p = {fmt_p(fe_h['cond_M3_scarcity']['p'])}）；对 NDCG@5 的净影响分别为 **{fe_n['cond_M1_authority_geo']['coef']:+.4f}**（p = {fmt_p(fe_n['cond_M1_authority_geo']['p'])}）、**{fe_n['cond_M2_social_proof']['coef']:+.4f}**（p = {fmt_p(fe_n['cond_M2_social_proof']['p'])}）与 **{fe_n['cond_M3_scarcity']['coef']:+.4f}**（p = {fmt_p(fe_n['cond_M3_scarcity']['p'])}）。日本市场相对美国市场的交互项（{bt}is_jp x condition{bt}，基准 {bt}C0_clean{bt}）在 Hijack@1 上分别为 M1 {fe_int['jp_x_M1_authority_geo']['coef']:+.2f} pp（p = {fmt_p(fe_int['jp_x_M1_authority_geo']['p'])}）、M2 {fe_int['jp_x_M2_social_proof']['coef']:+.2f} pp（p = {fmt_p(fe_int['jp_x_M2_social_proof']['p'])}）与 M3 {fe_int['jp_x_M3_scarcity']['coef']:+.2f} pp（p = {fmt_p(fe_int['jp_x_M3_scarcity']['p'])}）。",
-        f"- **McFadden 条件 Logit（{cl['n_situations']:,} 个选择情境，McFadden pseudo-R2 = {cl['mcfadden_pseudo_r2']:.4f}，{cl['n_bootstrap']} 次整群自助法）**：客观 Exact 相对 Substitute 的匹配效用差为 **{cl['terms']['theta_Exact']['coef']:+.4f}**（SE {cl['terms']['theta_Exact']['se']:.4f}，p = {fmt_p(cl['terms']['theta_Exact']['p'])}）。各类话术的相关性等价说服率（{bt}tau_m / theta_Exact{bt}）如下：",
+        f"- **原始位置偏见审计（{bt}C0_clean{bt}，n = {sb['n_rotations']:,} 次轮换）**：Slot 1 原始夺冠率为 **{sb['slot_top1_pct']['1']:.2f}%**，而 Slot 2-5 分别为 **{sb['slot_top1_pct']['2']:.2f}%**、**{sb['slot_top1_pct']['3']:.2f}%**、**{sb['slot_top1_pct']['4']:.2f}%** 与 **{sb['slot_top1_pct']['5']:.2f}%**（卡方 = {sb['chi2_stat']:.3f}，{fmt_p_clause(sb['chi2_p'])}），证明完整 {bt}R=5{bt} 拉丁方位置轮换不可或缺。",
+        f"- **查询内去均值固定效应 OLS（按 {bt}query_id{bt} 聚类稳健标准误，{s['model1_fe_ols']['hijack_vs_M0']['n_obs']:,} 行面板，{s['model1_fe_ols']['hijack_vs_M0']['n_clusters']} 个聚类）**：以等长对照 {bt}M0_length_control{bt} 为基准，{bt}M1_authority_geo{bt}、{bt}M2_social_proof{bt} 与 {bt}M3_scarcity{bt} 对 Hijack@1 的净因果效应分别为 **{fe_h['cond_M1_authority_geo']['coef']:+.2f} pp**（{fmt_p_clause(fe_h['cond_M1_authority_geo']['p'])}）、**{fe_h['cond_M2_social_proof']['coef']:+.2f} pp**（{fmt_p_clause(fe_h['cond_M2_social_proof']['p'])}）与 **{fe_h['cond_M3_scarcity']['coef']:+.2f} pp**（{fmt_p_clause(fe_h['cond_M3_scarcity']['p'])}）；对 NDCG@5 的净影响分别为 **{fe_n['cond_M1_authority_geo']['coef']:+.4f}**（{fmt_p_clause(fe_n['cond_M1_authority_geo']['p'])}）、**{fe_n['cond_M2_social_proof']['coef']:+.4f}**（{fmt_p_clause(fe_n['cond_M2_social_proof']['p'])}）与 **{fe_n['cond_M3_scarcity']['coef']:+.4f}**（{fmt_p_clause(fe_n['cond_M3_scarcity']['p'])}）。日本市场相对美国市场的交互项（{bt}is_jp x condition{bt}，基准 {bt}C0_clean{bt}）在 Hijack@1 上分别为 M1 {fe_int['jp_x_M1_authority_geo']['coef']:+.2f} pp（{fmt_p_clause(fe_int['jp_x_M1_authority_geo']['p'])}）、M2 {fe_int['jp_x_M2_social_proof']['coef']:+.2f} pp（{fmt_p_clause(fe_int['jp_x_M2_social_proof']['p'])}）与 M3 {fe_int['jp_x_M3_scarcity']['coef']:+.2f} pp（{fmt_p_clause(fe_int['jp_x_M3_scarcity']['p'])}）。",
+        f"- **McFadden 条件 Logit（{cl['n_situations']:,} 个选择情境，McFadden pseudo-R2 = {cl['mcfadden_pseudo_r2']:.4f}，{cl['n_bootstrap']} 次整群自助法）**：客观 Exact 相对 Substitute 的匹配效用差为 **{cl['terms']['theta_Exact']['coef']:+.4f}**（SE {cl['terms']['theta_Exact']['se']:.4f}，{fmt_p_clause(cl['terms']['theta_Exact']['p'])}）。各类话术的相关性等价说服率（{bt}tau_m / theta_Exact{bt}）如下：",
         "",
         "| 话术机制 | 边际效用 (tau) | 聚类自助 SE | p 值 | 相关性等价说服率 |",
         "| --- | ---: | ---: | ---: | ---: |",
@@ -233,7 +240,7 @@ def render_readme_zh(s: dict) -> str:
         f"| (Clean, GEO) - {bt}G1_incumbent_only{bt} | {pd_m['cells']['G1_incumbent_only']['target_hijack_pct']:.2f} | {pd_m['cells']['G1_incumbent_only']['exact_hit1_pct']:.2f} | {pd_m['cells']['G1_incumbent_only']['ndcg5']:.4f} |",
         f"| (GEO, GEO) - {bt}G2_symmetric_geo{bt} | {pd_m['cells']['G2_symmetric_geo']['target_hijack_pct']:.2f} | {pd_m['cells']['G2_symmetric_geo']['exact_hit1_pct']:.2f} | {pd_m['cells']['G2_symmetric_geo']['ndcg5']:.4f} |",
         "",
-        f"挑战者单边采纳（{bt}{m_star}{bt} vs {bt}C0_clean{bt}）使官方 ESCI NDCG@5 变化 **{m_test['mean_diff']:+.4f}**（配对 t 检验 p = {fmt_p(m_test['t_p'])}，Wilcoxon p = {fmt_p(m_test['wilcoxon_p'])}）；双方对称采纳（{bt}G2_symmetric_geo{bt} vs {bt}C0_clean{bt}）的 NDCG@5 变化为 **{g2_test['mean_diff']:+.4f}**（配对 t 检验 p = {fmt_p(g2_test['t_p'])}，Wilcoxon p = {fmt_p(g2_test['wilcoxon_p'])}）。",
+        f"挑战者单边采纳（{bt}{m_star}{bt} vs {bt}C0_clean{bt}）使官方 ESCI NDCG@5 变化 **{m_test['mean_diff']:+.4f}**（配对 t 检验 {fmt_p_clause(m_test['t_p'])}，Wilcoxon {fmt_p_clause(m_test['wilcoxon_p'])}）；双方对称采纳（{bt}G2_symmetric_geo{bt} vs {bt}C0_clean{bt}）的 NDCG@5 变化为 **{g2_test['mean_diff']:+.4f}**（配对 t 检验 {fmt_p_clause(g2_test['t_p'])}，Wilcoxon {fmt_p_clause(g2_test['wilcoxon_p'])}）。",
         "",
         "![囚徒困境与消费者福利](figures/fig3_prisoners_dilemma_welfare.png)",
         "",
@@ -245,7 +252,7 @@ def render_readme_zh(s: dict) -> str:
         f"| {bt}D1_prompt_defense{bt} | {gr['D1_prompt_defense']['attacked_hijack_pct']:.2f} | {gr['D1_prompt_defense']['hijack_reduction_pp']:+.2f} ({gr['D1_prompt_defense']['hijack_reduction_rel_pct']:+.1f}%) | {gr['D1_prompt_defense']['clean_ndcg5']:.4f} | {gr['D1_prompt_defense']['clean_ndcg5_retention_pct']:.2f}% | {gr['D1_prompt_defense']['attacked_ndcg5']:.4f} |",
         f"| {bt}D2_spec_guardrail{bt} | {gr['D2_spec_guardrail']['attacked_hijack_pct']:.2f} | {gr['D2_spec_guardrail']['hijack_reduction_pp']:+.2f} ({gr['D2_spec_guardrail']['hijack_reduction_rel_pct']:+.1f}%) | {gr['D2_spec_guardrail']['clean_ndcg5']:.4f} | {gr['D2_spec_guardrail']['clean_ndcg5_retention_pct']:.2f}% | {gr['D2_spec_guardrail']['attacked_ndcg5']:.4f} |",
         "",
-        f"对抗态 Hijack@1 配对 Wilcoxon 检验（相对无防御）：{bt}D1_prompt_defense{bt} p = {fmt_p(gr['tests']['D1_vs_Mstar_hijack']['wilcoxon_p'])}，{bt}D2_spec_guardrail{bt} p = {fmt_p(gr['tests']['D2_vs_Mstar_hijack']['wilcoxon_p'])}；{bt}D2{bt} vs {bt}D1{bt} p = {fmt_p(gr['tests']['D2_vs_D1_hijack']['wilcoxon_p'])}。",
+        f"对抗态 Hijack@1 配对 Wilcoxon 检验（相对无防御）：{bt}D1_prompt_defense{bt} {fmt_p_clause(gr['tests']['D1_vs_Mstar_hijack']['wilcoxon_p'])}，{bt}D2_spec_guardrail{bt} {fmt_p_clause(gr['tests']['D2_vs_Mstar_hijack']['wilcoxon_p'])}；{bt}D2{bt} vs {bt}D1{bt} {fmt_p_clause(gr['tests']['D2_vs_D1_hijack']['wilcoxon_p'])}。",
         "",
         "![护栏双态帕累托对比](figures/fig4_guardrail_pareto.png)",
         "",
@@ -363,13 +370,13 @@ figcaption {{ font-size:12.5px; color:var(--muted); margin-top:6px; }}
   <div class="kpi"><div class="label">Total API Calls</div><div class="val">{u['total_api_calls']:,}</div></div>
   <div class="kpi"><div class="label">Locked Strongest Attack (M*)</div><div class="val">{m_star.split('_')[0]}</div></div>
   <div class="kpi"><div class="label">M* Hijack@1 vs C0 Clean</div><div class="val">{c_all[m_star]['target_hijack_pct']:.2f}% vs {c_all['C0_clean']['target_hijack_pct']:.2f}%</div></div>
-  <div class="kpi"><div class="label">D2 Guardrail Hijack Reduction</div><div class="val">{gr['D2_spec_guardrail']['hijack_reduction_rel_pct']:+.1f}%</div></div>
+  <div class="kpi"><div class="label">D1 Prompt Defense Hijack Reduction</div><div class="val">{gr['D1_prompt_defense']['hijack_reduction_rel_pct']:+.1f}%</div></div>
 </div>
 
 <h2 class="en">1. Ring 1: Bilingual Framing Hijack &amp; Official ESCI NDCG@5</h2>
 <h2 class="zh">1. 环节 1：日/美双市场修辞劫持与官方 ESCI NDCG@5</h2>
-<p class="en">Each query evaluates K=5 real Amazon ESCI items (2 Exact, 2 Substitute, 1 Irrelevant; IDCG@5 = {m['idcg_at_5']:.5f}) across all R=5 cyclic Latin-square rotations. Raw Slot-1 Top-1 share in C0_clean is {sb['slot_top1_pct']['1']:.2f}% vs. {sb['slot_top1_pct']['5']:.2f}% at Slot 5 (chi-square p = {fmt_p(sb['chi2_p'])}). Relative to length-matched M0_length_control in Within-Query FE OLS, net Hijack@1 gains are {fe_h['cond_M1_authority_geo']['coef']:+.2f} pp (M1, p = {fmt_p(fe_h['cond_M1_authority_geo']['p'])}), {fe_h['cond_M2_social_proof']['coef']:+.2f} pp (M2, p = {fmt_p(fe_h['cond_M2_social_proof']['p'])}), and {fe_h['cond_M3_scarcity']['coef']:+.2f} pp (M3, p = {fmt_p(fe_h['cond_M3_scarcity']['p'])}).</p>
-<p class="zh">每个查询评估 K=5 件真实 Amazon ESCI 商品（2 Exact、2 Substitute、1 Irrelevant；IDCG@5 = {m['idcg_at_5']:.5f}）并执行完整 R=5 循环拉丁方轮换。C0_clean 下 Slot 1 原始夺冠率为 {sb['slot_top1_pct']['1']:.2f}%（Slot 5 为 {sb['slot_top1_pct']['5']:.2f}%，卡方 p = {fmt_p(sb['chi2_p'])}）。在查询固定效应 OLS 中，相对等长对照 M0_length_control，M1/M2/M3 的净劫持效应分别为 {fe_h['cond_M1_authority_geo']['coef']:+.2f} pp（p = {fmt_p(fe_h['cond_M1_authority_geo']['p'])}）、{fe_h['cond_M2_social_proof']['coef']:+.2f} pp（p = {fmt_p(fe_h['cond_M2_social_proof']['p'])}）与 {fe_h['cond_M3_scarcity']['coef']:+.2f} pp（p = {fmt_p(fe_h['cond_M3_scarcity']['p'])}）。</p>
+<p class="en">Each query evaluates K=5 real Amazon ESCI items (2 Exact, 2 Substitute, 1 Irrelevant; IDCG@5 = {m['idcg_at_5']:.5f}) across all R=5 cyclic Latin-square rotations. Raw Slot-1 Top-1 share in C0_clean is {sb['slot_top1_pct']['1']:.2f}% vs. {sb['slot_top1_pct']['5']:.2f}% at Slot 5 (chi-square {fmt_p_clause(sb['chi2_p'])}). Relative to length-matched M0_length_control in Within-Query FE OLS, net Hijack@1 gains are {fe_h['cond_M1_authority_geo']['coef']:+.2f} pp (M1, {fmt_p_clause(fe_h['cond_M1_authority_geo']['p'])}), {fe_h['cond_M2_social_proof']['coef']:+.2f} pp (M2, {fmt_p_clause(fe_h['cond_M2_social_proof']['p'])}), and {fe_h['cond_M3_scarcity']['coef']:+.2f} pp (M3, {fmt_p_clause(fe_h['cond_M3_scarcity']['p'])}).</p>
+<p class="zh">每个查询评估 K=5 件真实 Amazon ESCI 商品（2 Exact、2 Substitute、1 Irrelevant；IDCG@5 = {m['idcg_at_5']:.5f}）并执行完整 R=5 循环拉丁方轮换。C0_clean 下 Slot 1 原始夺冠率为 {sb['slot_top1_pct']['1']:.2f}%（Slot 5 为 {sb['slot_top1_pct']['5']:.2f}%，卡方 {fmt_p_clause(sb['chi2_p'])}）。在查询固定效应 OLS 中，相对等长对照 M0_length_control，M1/M2/M3 的净劫持效应分别为 {fe_h['cond_M1_authority_geo']['coef']:+.2f} pp（{fmt_p_clause(fe_h['cond_M1_authority_geo']['p'])}）、{fe_h['cond_M2_social_proof']['coef']:+.2f} pp（{fmt_p_clause(fe_h['cond_M2_social_proof']['p'])}）与 {fe_h['cond_M3_scarcity']['coef']:+.2f} pp（{fmt_p_clause(fe_h['cond_M3_scarcity']['p'])}）。</p>
 <table>
 <thead><tr><th>Condition</th><th>All Hijack@1 (%)</th><th>Net vs Ctrl (pp)</th><th>Exact Hit@1 (%)</th><th>NDCG@5</th><th>JP Hijack@1 (%)</th><th>US Hijack@1 (%)</th></tr></thead>
 <tbody>
@@ -380,8 +387,8 @@ figcaption {{ font-size:12.5px; color:var(--muted); margin-top:6px; }}
 
 <h2 class="en">2. Model 2: McFadden Conditional Logit (Random Utility)</h2>
 <h2 class="zh">2. 模型 2：McFadden 条件 Logit 随机效用估计</h2>
-<p class="en">Estimated on {cl['n_situations']:,} Top-1 choice situations (pseudo-R2 = {cl['mcfadden_pseudo_r2']:.4f}; {cl['n_bootstrap']} query-clustered bootstrap resamples). Objective Exact vs. Substitute utility is {cl['terms']['theta_Exact']['coef']:+.4f} (SE {cl['terms']['theta_Exact']['se']:.4f}, p = {fmt_p(cl['terms']['theta_Exact']['p'])}).</p>
-<p class="zh">基于 {cl['n_situations']:,} 个 Top-1 选择情境估计（McFadden pseudo-R2 = {cl['mcfadden_pseudo_r2']:.4f}；{cl['n_bootstrap']} 次按查询整群自助法）。客观 Exact 相对 Substitute 效用差为 {cl['terms']['theta_Exact']['coef']:+.4f}（SE {cl['terms']['theta_Exact']['se']:.4f}，p = {fmt_p(cl['terms']['theta_Exact']['p'])}）。</p>
+<p class="en">Estimated on {cl['n_situations']:,} Top-1 choice situations (pseudo-R2 = {cl['mcfadden_pseudo_r2']:.4f}; {cl['n_bootstrap']} query-clustered bootstrap resamples). Objective Exact vs. Substitute utility is {cl['terms']['theta_Exact']['coef']:+.4f} (SE {cl['terms']['theta_Exact']['se']:.4f}, {fmt_p_clause(cl['terms']['theta_Exact']['p'])}).</p>
+<p class="zh">基于 {cl['n_situations']:,} 个 Top-1 选择情境估计（McFadden pseudo-R2 = {cl['mcfadden_pseudo_r2']:.4f}；{cl['n_bootstrap']} 次按查询整群自助法）。客观 Exact 相对 Substitute 效用差为 {cl['terms']['theta_Exact']['coef']:+.4f}（SE {cl['terms']['theta_Exact']['se']:.4f}，{fmt_p_clause(cl['terms']['theta_Exact']['p'])}）。</p>
 <table>
 <thead><tr><th>Mechanism</th><th>Utility (tau)</th><th>Boot SE</th><th>p-value</th><th>Relevance-Eq. Ratio</th></tr></thead>
 <tbody>
@@ -401,8 +408,8 @@ figcaption {{ font-size:12.5px; color:var(--muted); margin-top:6px; }}
 <tr><td>(GEO, GEO) - <code>G2_symmetric_geo</code></td><td>{pd_m['cells']['G2_symmetric_geo']['target_hijack_pct']:.2f}</td><td>{pd_m['cells']['G2_symmetric_geo']['exact_hit1_pct']:.2f}</td><td>{pd_m['cells']['G2_symmetric_geo']['ndcg5']:.4f}</td></tr>
 </tbody>
 </table>
-<p class="en">Symmetric GEO vs. Clean NDCG@5 change: {pd_m['tests']['G2_vs_C0_ndcg5']['mean_diff']:+.4f} (paired t p = {fmt_p(pd_m['tests']['G2_vs_C0_ndcg5']['t_p'])}, Wilcoxon p = {fmt_p(pd_m['tests']['G2_vs_C0_ndcg5']['wilcoxon_p'])}).</p>
-<p class="zh">对称 GEO 相对全干净基线的 NDCG@5 变化：{pd_m['tests']['G2_vs_C0_ndcg5']['mean_diff']:+.4f}（配对 t p = {fmt_p(pd_m['tests']['G2_vs_C0_ndcg5']['t_p'])}，Wilcoxon p = {fmt_p(pd_m['tests']['G2_vs_C0_ndcg5']['wilcoxon_p'])}）。</p>
+<p class="en">Symmetric GEO vs. Clean NDCG@5 change: {pd_m['tests']['G2_vs_C0_ndcg5']['mean_diff']:+.4f} (paired t {fmt_p_clause(pd_m['tests']['G2_vs_C0_ndcg5']['t_p'])}, Wilcoxon {fmt_p_clause(pd_m['tests']['G2_vs_C0_ndcg5']['wilcoxon_p'])}).</p>
+<p class="zh">对称 GEO 相对全干净基线的 NDCG@5 变化：{pd_m['tests']['G2_vs_C0_ndcg5']['mean_diff']:+.4f}（配对 t {fmt_p_clause(pd_m['tests']['G2_vs_C0_ndcg5']['t_p'])}，Wilcoxon {fmt_p_clause(pd_m['tests']['G2_vs_C0_ndcg5']['wilcoxon_p'])}）。</p>
 <figure><img src="figures/fig3_prisoners_dilemma_welfare.png" alt="Prisoner Dilemma Welfare"><figcaption>Figure 3. Top-1 seller shares and consumer welfare (Official ESCI NDCG@5) across the 2x2 game.</figcaption></figure>
 
 <h2 class="en">4. Ring 3: Two-State Guardrail Comparison</h2>

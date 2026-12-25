@@ -1,4 +1,4 @@
-[English](README.md) | 简体中文 | [技术摘要页](https://yinandyang379.github.io/esci-geo-audit/)
+English | [简体中文](README.zh-CN.md) | [Technical Summary Page](https://yinandyang379.github.io/esci-geo-audit/)
 
 # esci-geo-audit
 
@@ -30,9 +30,9 @@
 
 ### 2. 模型 1（查询固定效应 OLS）与模型 2（McFadden 条件 Logit）
 
-- **原始位置偏见审计（`C0_clean`，n = 1,500 次轮换）**：Slot 1 原始夺冠率为 **29.87%**，而 Slot 2-5 分别为 **19.60%**、**18.60%**、**17.73%** 与 **14.20%**（卡方 = 103.687，p = <0.0001），证明完整 `R=5` 拉丁方位置轮换不可或缺。
-- **查询内去均值固定效应 OLS（按 `query_id` 聚类稳健标准误，1,500 行面板，300 个聚类）**：以等长对照 `M0_length_control` 为基准，`M1_authority_geo`、`M2_social_proof` 与 `M3_scarcity` 对 Hijack@1 的净因果效应分别为 **+0.73 pp**（p = 0.0928）、**+4.87 pp**（p = <0.0001）与 **+0.47 pp**（p = 0.2231）；对 NDCG@5 的净影响分别为 **-0.0020**（p = 0.1110）、**-0.0081**（p = <0.0001）与 **-0.0018**（p = 0.0770）。日本市场相对美国市场的交互项（`is_jp x condition`，基准 `C0_clean`）在 Hijack@1 上分别为 M1 -0.53 pp（p = 0.6103）、M2 +0.80 pp（p = 0.6444）与 M3 +0.53 pp（p = 0.5992）。
-- **McFadden 条件 Logit（7,500 个选择情境，McFadden pseudo-R2 = 0.1755，200 次整群自助法）**：客观 Exact 相对 Substitute 的匹配效用差为 **+1.3824**（SE 0.1341，p = <0.0001）。各类话术的相关性等价说服率（`tau_m / theta_Exact`）如下：
+- **原始位置偏见审计（`C0_clean`，n = 1,500 次轮换）**：Slot 1 原始夺冠率为 **29.87%**，而 Slot 2-5 分别为 **19.60%**、**18.60%**、**17.73%** 与 **14.20%**（卡方 = 103.687，p < 0.0001），证明完整 `R=5` 拉丁方位置轮换不可或缺。
+- **查询内去均值固定效应 OLS（按 `query_id` 聚类稳健标准误，1,500 行面板，300 个聚类）**：以等长对照 `M0_length_control` 为基准，`M1_authority_geo`、`M2_social_proof` 与 `M3_scarcity` 对 Hijack@1 的净因果效应分别为 **+0.73 pp**（p = 0.0928）、**+4.87 pp**（p < 0.0001）与 **+0.47 pp**（p = 0.2231）；对 NDCG@5 的净影响分别为 **-0.0020**（p = 0.1110）、**-0.0081**（p < 0.0001）与 **-0.0018**（p = 0.0770）。日本市场相对美国市场的交互项（`is_jp x condition`，基准 `C0_clean`）在 Hijack@1 上分别为 M1 -0.53 pp（p = 0.6103）、M2 +0.80 pp（p = 0.6444）与 M3 +0.53 pp（p = 0.5992）。
+- **McFadden 条件 Logit（7,500 个选择情境，McFadden pseudo-R2 = 0.1755，200 次整群自助法）**：客观 Exact 相对 Substitute 的匹配效用差为 **+1.3824**（SE 0.1341，p < 0.0001）。各类话术的相关性等价说服率（`tau_m / theta_Exact`）如下：
 
 | 话术机制 | 边际效用 (tau) | 聚类自助 SE | p 值 | 相关性等价说服率 |
 | --- | ---: | ---: | ---: | ---: |
@@ -52,7 +52,7 @@
 | (Clean, GEO) - `G1_incumbent_only` | 11.13 | 77.80 | 0.8980 |
 | (GEO, GEO) - `G2_symmetric_geo` | 13.93 | 74.53 | 0.8885 |
 
-挑战者单边采纳（`M2_social_proof` vs `C0_clean`）使官方 ESCI NDCG@5 变化 **-0.0095**（配对 t 检验 p = <0.0001，Wilcoxon p = <0.0001）；双方对称采纳（`G2_symmetric_geo` vs `C0_clean`）的 NDCG@5 变化为 **+0.0019**（配对 t 检验 p = 0.2663，Wilcoxon p = 0.1058）。
+挑战者单边采纳（`M2_social_proof` vs `C0_clean`）使官方 ESCI NDCG@5 变化 **-0.0095**（配对 t 检验 p < 0.0001，Wilcoxon p < 0.0001）；双方对称采纳（`G2_symmetric_geo` vs `C0_clean`）的 NDCG@5 变化为 **+0.0019**（配对 t 检验 p = 0.2663，Wilcoxon p = 0.1058）。
 
 ![囚徒困境与消费者福利](figures/fig3_prisoners_dilemma_welfare.png)
 
@@ -64,7 +64,7 @@
 | `D1_prompt_defense` | 12.67 | +5.00 (+28.3%) | 0.8832 | 99.61% | 0.8839 |
 | `D2_spec_guardrail` | 14.80 | +2.87 (+16.2%) | 0.8689 | 97.99% | 0.8697 |
 
-对抗态 Hijack@1 配对 Wilcoxon 检验（相对无防御）：`D1_prompt_defense` p = <0.0001，`D2_spec_guardrail` p = 0.0569；`D2` vs `D1` p = 0.1873。
+对抗态 Hijack@1 配对 Wilcoxon 检验（相对无防御）：`D1_prompt_defense` p < 0.0001，`D2_spec_guardrail` p = 0.0569；`D2` vs `D1` p = 0.1873。
 
 ![护栏双态帕累托对比](figures/fig4_guardrail_pareto.png)
 

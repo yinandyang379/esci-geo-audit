@@ -12,3 +12,5 @@ venv/
 .cache/
 *.tmp
 *.log
+
+.env*

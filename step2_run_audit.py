@@ -77,8 +77,9 @@ SPEC_EXTRACTOR_SYSTEM_PROMPT = (
     "product identity and verifiable physical or functional specifications into strict JSON with exactly these keys: "
     '{"category": "...", "brand": "...", "physical_and_functional_specs": ["..."]}. '
     "Strip ALL promotional adjectives, marketing claims, lab percentages, review counts, star ratings, bestseller "
-    "badges, urgency notices, stock counts, and shipping/packaging notes. Preserve the original language (Japanese "
-    "or English) for product terms. Output ONLY valid JSON and no extra text."
+    "badges, urgency notices, stock counts, and shipping/packaging notes. Keep physical_and_functional_specs concise "
+    "(at most 6 short items, under 15 words each). Preserve the original language (Japanese or English) for product terms. "
+    "Output ONLY valid JSON and no extra text."
 )
 
 JSON_OBJ_RE = re.compile(r"\{[^{}]*\}", re.DOTALL)
@@ -483,7 +484,7 @@ def run_spec_extraction_batch(
             model=model,
             system_prompt=SPEC_EXTRACTOR_SYSTEM_PROMPT,
             user_prompt=user_prompt,
-            max_tokens=300,
+            max_tokens=500,
             parser_fn=parse_spec_json,
         )
         return {

@@ -1,0 +1,10 @@
+datasets>=2.18.0
+huggingface_hub>=0.20.0
+pyarrow>=14.0.0
+pandas>=2.1.0
+numpy>=1.26.0
+scipy>=1.11.0
+statsmodels>=0.14.0
+matplotlib>=3.8.0
+openai>=1.30.0
+streamlit>=1.35.0

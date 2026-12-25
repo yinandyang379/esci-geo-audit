@@ -1,0 +1,14 @@
+.env
+.env.*
+*key*
+*token*
+*secret*
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+*.parquet
+.cache/
+*.tmp
+*.log

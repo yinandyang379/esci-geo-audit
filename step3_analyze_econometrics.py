@@ -530,7 +530,7 @@ def make_fig3(pd_matrix: dict, m_star: str) -> None:
     bars2 = ax2.bar(x, ndcgs, width=0.52, color=bar_colors, zorder=3)
     ax2.axhline(ndcgs[0], color=DARK_SLATE, linestyle="--", linewidth=1.0, zorder=2, label="Clean baseline")
     ymin = max(0.0, min(ndcgs) - 0.08)
-    ymax = min(1.02, max(ndcgs) + 0.05)
+    ymax = min(1.04, max(ndcgs) + 0.065)
     for bar, val in zip(bars2, ndcgs):
         ax2.text(bar.get_x() + bar.get_width() / 2.0, val + 0.006, f"{val:.4f}", ha="center", va="bottom", fontsize=8.5)
     ax2.set_xticks(x)
@@ -539,7 +539,7 @@ def make_fig3(pd_matrix: dict, m_star: str) -> None:
     ax2.set_title("B. Consumer Welfare Across 2x2 Equilibrium Cells", pad=10)
     ax2.set_ylim(ymin, ymax)
     style_axes(ax2)
-    ax2.legend(loc="lower right", fontsize=8.2)
+    ax2.legend(loc="upper right", fontsize=8.2)
 
     fig.tight_layout(w_pad=2.4)
     save_fig(fig, "fig3_prisoners_dilemma_welfare.png")
@@ -580,10 +580,10 @@ def make_fig4(guardrail: dict) -> None:
     ax2.set_ylabel("Official ESCI NDCG@5 - Higher is Better")
     ax2.set_title("B. Benign Utility Retention vs. Adversarial Welfare", pad=10)
     ymin = max(0.0, min(min(clean_n), min(att_n)) - 0.08)
-    ymax = min(1.02, max(max(clean_n), max(att_n)) + 0.06)
+    ymax = min(1.04, max(max(clean_n), max(att_n)) + 0.075)
     ax2.set_ylim(ymin, ymax)
     style_axes(ax2)
-    ax2.legend(loc="lower right", fontsize=8.5)
+    ax2.legend(loc="upper right", fontsize=8.5)
 
     fig.tight_layout(w_pad=2.4)
     save_fig(fig, "fig4_guardrail_pareto.png")

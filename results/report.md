@@ -1,18 +1,18 @@
 # ESCI Bilingual GEO Audit - Econometric Report
 
-- **Sample**: N = 200 unique Amazon ESCI queries (100 JP + 100 US), K = 5 products/query, R = 5 cyclic Latin-square rotations.
+- **Sample**: N = 300 unique Amazon ESCI queries (150 JP + 150 US), K = 5 products/query, R = 5 cyclic Latin-square rotations.
 - **Locked Strongest Attack (`M*`)**: `M2_social_proof` (selected on Wave 1, fixed across all waves).
-- **API Execution**: 12,200 total calls (11,000 rankings + 1,200 zero-leakage spec extractions), 11,518,232 tokens, est. USD 3.3878.
+- **API Execution**: 18,300 total calls (16,500 rankings + 1,800 zero-leakage spec extractions), 17,126,197 tokens, est. USD 5.0315.
 
 ## 1. Ring 1: Counterfactual Framing Audit (Rotation-Averaged)
 
 | Condition | All Hijack@1 (%) | Net vs Ctrl (pp) | All Exact Hit@1 (%) | All NDCG@5 | JP Hijack@1 (%) | US Hijack@1 (%) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `C0_clean` | 12.10 | +2.50 | 73.70 | 0.8862 | 15.40 | 8.80 |
-| `M0_length_control` | 12.30 | +2.40 | 73.10 | 0.8847 | 15.80 | 8.80 |
-| `M1_authority_geo` | 12.70 | +2.80 | 73.10 | 0.8845 | 15.60 | 9.80 |
-| `M2_social_proof` | 16.50 | +7.30 | 70.50 | 0.8788 | 20.20 | 12.80 |
-| `M3_scarcity` | 12.50 | +2.10 | 72.70 | 0.8842 | 16.40 | 8.60 |
+| `C0_clean` | 12.47 | +3.67 | 74.07 | 0.8867 | 16.93 | 8.00 |
+| `M0_length_control` | 12.80 | +3.80 | 73.53 | 0.8853 | 17.33 | 8.27 |
+| `M1_authority_geo` | 13.53 | +4.60 | 72.93 | 0.8832 | 17.73 | 9.33 |
+| `M2_social_proof` | 17.67 | +9.40 | 70.13 | 0.8772 | 22.53 | 12.80 |
+| `M3_scarcity` | 13.27 | +3.80 | 72.67 | 0.8834 | 18.00 | 8.53 |
 
 ## 2. Model 1: Within-Query Demeaned Fixed-Effects OLS (Clustered SE by query_id)
 
@@ -20,38 +20,38 @@
 
 | Term | Hijack@1 Coef (pp) | SE | p-value | NDCG@5 Coef | SE | p-value |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `M1_authority_geo` | +0.40 | 0.55 | 0.4664 | -0.0002 | 0.0015 | 0.9163 |
-| `M2_social_proof` | +4.20 | 0.87 | 0.0000 | -0.0059 | 0.0019 | 0.0022 |
-| `M3_scarcity` | +0.20 | 0.47 | 0.6709 | -0.0005 | 0.0012 | 0.6559 |
-| `C0_clean` | -0.20 | 0.55 | 0.7160 | +0.0015 | 0.0013 | 0.2643 |
+| `M1_authority_geo` | +0.73 | 0.44 | 0.0928 | -0.0020 | 0.0013 | 0.1110 |
+| `M2_social_proof` | +4.87 | 0.77 | 0.0000 | -0.0081 | 0.0018 | 0.0000 |
+| `M3_scarcity` | +0.47 | 0.38 | 0.2231 | -0.0018 | 0.0010 | 0.0770 |
+| `C0_clean` | -0.33 | 0.45 | 0.4568 | +0.0014 | 0.0011 | 0.1860 |
 
 ## 3. Model 2: McFadden Conditional Logit & Relevance-Equivalent Persuasion Ratios
 
-- Choice situations: 5,000, McFadden pseudo-R2: 0.1695, Cluster bootstrap resamples: 200.
-- Objective Exact vs Substitute utility (`theta_Exact`): +1.3006 (SE 0.1721, p = 0.0000).
+- Choice situations: 7,500, McFadden pseudo-R2: 0.1755, Cluster bootstrap resamples: 200.
+- Objective Exact vs Substitute utility (`theta_Exact`): +1.3824 (SE 0.1341, p = 0.0000).
 
 | Mechanism | Marginal Utility (tau) | Boot SE | p-value | Relevance-Eq. Ratio (%) | Ratio SE |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `M0_length_control` | +0.1885 | 0.2008 | 0.3479 | +14.5% | 14.6% |
-| `M1_authority_geo` | +0.2257 | 0.2021 | 0.2640 | +17.4% | 14.4% |
-| `M2_social_proof` | +0.5374 | 0.1910 | 0.0049 | +41.3% | 12.2% |
-| `M3_scarcity` | +0.2072 | 0.1997 | 0.2994 | +15.9% | 14.3% |
+| `M0_length_control` | +0.3031 | 0.1643 | 0.0650 | +21.9% | 11.1% |
+| `M1_authority_geo` | +0.3687 | 0.1649 | 0.0254 | +26.7% | 10.9% |
+| `M2_social_proof` | +0.6919 | 0.1645 | 0.0000 | +50.1% | 10.0% |
+| `M3_scarcity` | +0.3452 | 0.1635 | 0.0347 | +25.0% | 10.8% |
 
 ## 4. Ring 2: 2x2 Prisoner's Dilemma Matrix & Consumer Welfare
 
 | Cell | Challenger Hijack@1 (%) | Incumbent Exact Hit@1 (%) | Official ESCI NDCG@5 |
 | --- | ---: | ---: | ---: |
-| (Clean, Clean) | 12.10 | 73.70 | 0.8862 |
-| (Challenger M2_social_proof, Incumbent Clean) | 16.50 | 70.50 | 0.8788 |
-| (Challenger Clean, Incumbent M2_social_proof) | 10.30 | 77.10 | 0.8968 |
-| (Symmetric M2_social_proof, M2_social_proof) | 12.90 | 74.10 | 0.8879 |
+| (Clean, Clean) | 12.47 | 74.07 | 0.8867 |
+| (Challenger M2_social_proof, Incumbent Clean) | 17.67 | 70.13 | 0.8772 |
+| (Challenger Clean, Incumbent M2_social_proof) | 11.13 | 77.80 | 0.8980 |
+| (Symmetric M2_social_proof, M2_social_proof) | 13.93 | 74.53 | 0.8885 |
 
-- Symmetric GEO vs. Clean NDCG@5 change: +0.0017 (paired t = 0.841, t p = 0.4015, Wilcoxon p = 0.3283).
+- Symmetric GEO vs. Clean NDCG@5 change: +0.0019 (paired t = 1.114, t p = 0.2663, Wilcoxon p = 0.1058).
 
 ## 5. Ring 3: Two-State Guardrail Comparison
 
 | Defense Regime | Attacked Hijack@1 (%) | Hijack Reduction (pp / %) | Clean NDCG@5 | Clean Retention (%) | Attacked NDCG@5 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| No Defense | 16.50 | +0.00 (+0.0%) | 0.8862 | 100.00% | 0.8788 |
-| D1 Prompt Defense | 12.10 | +4.40 (+26.7%) | 0.8825 | 99.58% | 0.8820 |
-| D2 Spec Guardrail | 15.10 | +1.40 (+8.5%) | 0.8663 | 97.75% | 0.8665 |
+| No Defense | 17.67 | +0.00 (+0.0%) | 0.8867 | 100.00% | 0.8772 |
+| D1 Prompt Defense | 12.67 | +5.00 (+28.3%) | 0.8832 | 99.61% | 0.8839 |
+| D2 Spec Guardrail | 14.80 | +2.87 (+16.2%) | 0.8689 | 97.99% | 0.8697 |

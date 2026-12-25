@@ -1,0 +1,11 @@
+{
+  "m_star": "M2_social_proof",
+  "selection_basis": "Wave 1 (N=100, 50 JP + 50 US) Target_Sub Hijack@1 (%)",
+  "wave1_hijack_rates_pct": {
+    "M1_authority_geo": 12.0,
+    "M2_social_proof": 16.4,
+    "M3_scarcity": 12.6
+  },
+  "model": "deepseek-chat",
+  "locked_at_utc": "2026-12-25T14:28:44.495133+00:00"
+}

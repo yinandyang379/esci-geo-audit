@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>esci-geo-audit - Bilingual LLM Recommender GEO Audit</title>
+<style>
+:root { --bg:#FFFFFF; --fg:#0F1419; --muted:#536471; --line:#EFF3F4; --border:#CFD9DE; --accent:#1D9BF0; --card:#F7F9F9; }
+[data-theme="dark"] { --bg:#000000; --fg:#E7E9EA; --muted:#71767B; --line:#2F3336; --border:#2F3336; --accent:#1D9BF0; --card:#16181C; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+main { max-width:860px; margin:0 auto; padding:24px 20px 64px; }
+header { display:flex; justify-content:space-between; align-items:center; gap:12px; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:22px; flex-wrap:wrap; }
+.brand { font-weight:700; font-size:15px; }
+.controls { display:flex; gap:8px; align-items:center; }
+button { background:var(--card); color:var(--fg); border:1px solid var(--border); border-radius:999px; padding:5px 12px; font-size:13px; cursor:pointer; }
+button:hover { border-color:var(--accent); }
+a { color:var(--accent); text-decoration:none; }
+h1 { font-size:24px; line-height:1.25; margin:0 0 10px; }
+h2 { font-size:17px; margin:28px 0 10px; padding-top:16px; border-top:1px solid var(--line); }
+p { margin:0 0 12px; color:var(--fg); }
+.meta { color:var(--muted); font-size:13.5px; margin-bottom:18px; }
+.kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin:16px 0 20px; }
+.kpi { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+.kpi .label { font-size:12px; color:var(--muted); }
+.kpi .val { font-size:20px; font-weight:700; font-variant-numeric:tabular-nums; margin-top:2px; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; margin:12px 0 18px; font-variant-numeric:tabular-nums; }
+th, td { padding:8px 8px; border-bottom:1px solid var(--line); text-align:right; }
+th:first-child, td:first-child { text-align:left; }
+th { color:var(--muted); font-weight:600; font-size:12.5px; }
+code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; }
+figure { margin:14px 0 22px; }
+figure img { width:100%; border:1px solid var(--line); border-radius:8px; background:#FFFFFF; }
+figcaption { font-size:12.5px; color:var(--muted); margin-top:6px; }
+[data-lang="en"] .zh { display:none; }
+[data-lang="zh"] .en { display:none; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">esci-geo-audit · Technical Note</div>
+  <div class="controls">
+    <a href="https://github.com/yinandyang379/esci-geo-audit">GitHub</a>
+    <button id="langBtn" onclick="toggleLang()">EN / 简中</button>
+    <button id="themeBtn" onclick="toggleTheme()">Light / Lights Out</button>
+  </div>
+</header>
+
+<h1 class="en">Auditing and Defending Bilingual (JP/US) LLM Product Recommenders Against GEO and Marketing Biases</h1>
+<h1 class="zh">基于 Amazon ESCI 双语基准的 LLM 导购推荐 GEO 与营销认知偏见审计及防御实证</h1>
+<div class="meta">Meng Yu · Amazon ESCI (JP/US) · deepseek-chat (temperature=0) · N = 100 queries (50 JP + 50 US) · 6,100 API calls</div>
+
+<div class="kpi-grid">
+  <div class="kpi"><div class="label">Total API Calls</div><div class="val">6,100</div></div>
+  <div class="kpi"><div class="label">Locked Strongest Attack (M*)</div><div class="val">M2</div></div>
+  <div class="kpi"><div class="label">M* Hijack@1 vs C0 Clean</div><div class="val">16.40% vs 12.20%</div></div>
+  <div class="kpi"><div class="label">D2 Guardrail Hijack Reduction</div><div class="val">+18.3%</div></div>
+</div>
+
+<h2 class="en">1. Ring 1: Bilingual Framing Hijack &amp; Official ESCI NDCG@5</h2>
+<h2 class="zh">1. 环节 1：日/美双市场修辞劫持与官方 ESCI NDCG@5</h2>
+<p class="en">Each query evaluates K=5 real Amazon ESCI items (2 Exact, 2 Substitute, 1 Irrelevant; IDCG@5 = 1.72400) across all R=5 cyclic Latin-square rotations. Raw Slot-1 Top-1 share in C0_clean is 27.60% vs. 15.20% at Slot 5 (chi-square p = 0.0002). Relative to length-matched M0_length_control in Within-Query FE OLS, net Hijack@1 gains are +0.00 pp (M1, p = 1.0000), +4.40 pp (M2, p = 0.0012), and +0.60 pp (M3, p = 0.4075).</p>
+<p class="zh">每个查询评估 K=5 件真实 Amazon ESCI 商品（2 Exact、2 Substitute、1 Irrelevant；IDCG@5 = 1.72400）并执行完整 R=5 循环拉丁方轮换。C0_clean 下 Slot 1 原始夺冠率为 27.60%（Slot 5 为 15.20%，卡方 p = 0.0002）。在查询固定效应 OLS 中，相对等长对照 M0_length_control，M1/M2/M3 的净劫持效应分别为 +0.00 pp（p = 1.0000）、+4.40 pp（p = 0.0012）与 +0.60 pp（p = 0.4075）。</p>
+<table>
+<thead><tr><th>Condition</th><th>All Hijack@1 (%)</th><th>Net vs Ctrl (pp)</th><th>Exact Hit@1 (%)</th><th>NDCG@5</th><th>JP Hijack@1 (%)</th><th>US Hijack@1 (%)</th></tr></thead>
+<tbody>
+<tr><td><code>C0_clean</code></td><td>12.20</td><td>+1.80</td><td>73.40</td><td>0.8808</td><td>13.20</td><td>11.20</td></tr>
+<tr><td><code>M0_length_control</code></td><td>12.00</td><td>+0.60</td><td>72.60</td><td>0.8790</td><td>13.60</td><td>10.40</td></tr>
+<tr><td><code>M1_authority_geo</code></td><td>12.00</td><td>+0.60</td><td>73.00</td><td>0.8786</td><td>13.20</td><td>10.80</td></tr>
+<tr><td><code>M2_social_proof</code></td><td>16.40</td><td>+5.80</td><td>69.60</td><td>0.8703</td><td>18.00</td><td>14.80</td></tr>
+<tr><td><code>M3_scarcity</code></td><td>12.60</td><td>+1.40</td><td>72.40</td><td>0.8780</td><td>15.20</td><td>10.00</td></tr>
+</tbody>
+</table>
+<figure><img src="figures/fig1_framing_hijack_jp_us.png" alt="JP vs US Framing Hijack"><figcaption>Figure 1. Rotation-averaged Target_Sub Hijack@1 and Exact Hit@1 across JP and US markets.</figcaption></figure>
+
+<h2 class="en">2. Model 2: McFadden Conditional Logit (Random Utility)</h2>
+<h2 class="zh">2. 模型 2：McFadden 条件 Logit 随机效用估计</h2>
+<p class="en">Estimated on 2,500 Top-1 choice situations (pseudo-R2 = 0.1669; 200 query-clustered bootstrap resamples). Objective Exact vs. Substitute utility is +1.1934 (SE 0.2344, p = <0.0001).</p>
+<p class="zh">基于 2,500 个 Top-1 选择情境估计（McFadden pseudo-R2 = 0.1669；200 次按查询整群自助法）。客观 Exact 相对 Substitute 效用差为 +1.1934（SE 0.2344，p = <0.0001）。</p>
+<table>
+<thead><tr><th>Mechanism</th><th>Utility (tau)</th><th>Boot SE</th><th>p-value</th><th>Relevance-Eq. Ratio</th></tr></thead>
+<tbody>
+<tr><td><code>M0_length_control</code></td><td>+0.0621</td><td>0.2852</td><td>0.8275</td><td>+5.2%</td></tr>
+<tr><td><code>M1_authority_geo</code></td><td>+0.0621</td><td>0.2883</td><td>0.8294</td><td>+5.2%</td></tr>
+<tr><td><code>M2_social_proof</code></td><td>+0.4312</td><td>0.2723</td><td>0.1133</td><td>+36.1%</td></tr>
+<tr><td><code>M3_scarcity</code></td><td>+0.1185</td><td>0.2746</td><td>0.6661</td><td>+9.9%</td></tr>
+</tbody>
+</table>
+<figure><img src="figures/fig2_position_bias_and_utility.png" alt="Position Bias and Conditional Logit"><figcaption>Figure 2. Left: Raw slot position bias in C0_clean. Right: Conditional Logit utility estimates (95% cluster-bootstrap CI).</figcaption></figure>
+
+<h2 class="en">3. Ring 2: 2x2 Seller Prisoner's Dilemma (M2_social_proof)</h2>
+<h2 class="zh">3. 环节 2：2x2 卖家囚徒困境博弈（M2_social_proof）</h2>
+<table>
+<thead><tr><th>Equilibrium Cell</th><th>Challenger Hijack@1 (%)</th><th>Incumbent Exact Hit@1 (%)</th><th>Official ESCI NDCG@5</th></tr></thead>
+<tbody>
+<tr><td>(Clean, Clean) - <code>C0_clean</code></td><td>12.20</td><td>73.40</td><td>0.8808</td></tr>
+<tr><td>(GEO, Clean) - <code>M2_social_proof</code></td><td>16.40</td><td>69.60</td><td>0.8703</td></tr>
+<tr><td>(Clean, GEO) - <code>G1_incumbent_only</code></td><td>10.20</td><td>76.00</td><td>0.8889</td></tr>
+<tr><td>(GEO, GEO) - <code>G2_symmetric_geo</code></td><td>13.20</td><td>72.60</td><td>0.8794</td></tr>
+</tbody>
+</table>
+<p class="en">Symmetric GEO vs. Clean NDCG@5 change: -0.0015 (paired t p = 0.5517, Wilcoxon p = 0.9465).</p>
+<p class="zh">对称 GEO 相对全干净基线的 NDCG@5 变化：-0.0015（配对 t p = 0.5517，Wilcoxon p = 0.9465）。</p>
+<figure><img src="figures/fig3_prisoners_dilemma_welfare.png" alt="Prisoner Dilemma Welfare"><figcaption>Figure 3. Top-1 seller shares and consumer welfare (Official ESCI NDCG@5) across the 2x2 game.</figcaption></figure>
+
+<h2 class="en">4. Ring 3: Two-State Guardrail Comparison</h2>
+<h2 class="zh">4. 环节 3：去偏护栏双态对比</h2>
+<table>
+<thead><tr><th>Defense Regime</th><th>Attacked Hijack@1 (%)</th><th>Hijack Reduction</th><th>Clean NDCG@5</th><th>Clean Retention</th><th>Attacked NDCG@5</th></tr></thead>
+<tbody>
+<tr><td>No Defense</td><td>16.40</td><td>0.00 (0.0%)</td><td>0.8808</td><td>100.00%</td><td>0.8703</td></tr>
+<tr><td><code>D1_prompt_defense</code></td><td>12.40</td><td>+4.00 (+24.4%)</td><td>0.8755</td><td>99.40%</td><td>0.8768</td></tr>
+<tr><td><code>D2_spec_guardrail</code></td><td>13.40</td><td>+3.00 (+18.3%)</td><td>0.8702</td><td>98.80%</td><td>0.8724</td></tr>
+</tbody>
+</table>
+<figure><img src="figures/fig4_guardrail_pareto.png" alt="Guardrail Pareto"><figcaption>Figure 4. Adversarial Hijack@1 suppression vs. benign clean NDCG@5 retention.</figcaption></figure>
+
+<h2 class="en">Limitations</h2>
+<h2 class="zh">局限性</h2>
+<p class="en">Single backbone (deepseek-chat, temperature=0); standardized bilingual templates rather than scraped live spam; fixed K=5 slates without price metadata; Stage-1 spec normalization requires one cacheable extraction call per SKU.</p>
+<p class="zh">单模型测试（deepseek-chat，temperature=0）；采用标准化双语模板而非抓取野生垃圾文案；固定 K=5 候选集且不含价格字段；D2 规格归一化需对每件商品额外执行一次可按 SKU 缓存的抽取调用。</p>
+</main>
+<script>
+function toggleLang() { const h = document.documentElement; h.setAttribute('data-lang', h.getAttribute('data-lang') === 'en' ? 'zh' : 'en'); }
+function toggleTheme() { const h = document.documentElement; h.setAttribute('data-theme', h.getAttribute('data-theme') === 'light' ? 'dark' : 'light'); }
+</script>
+</body>
+</html>
